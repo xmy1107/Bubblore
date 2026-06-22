@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">09 流水线状态机图</title>
+  <desc id="desc">展示对象构建 12 步、依赖顺序、可 resume 步骤，以及失败后如何重跑。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#071625"/>
+      <stop offset="1" stop-color="#040b14"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#163047" stroke-width="0.7" opacity="0.42"/>
+    </pattern>
+    <filter id="soft-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#01050a" flood-opacity="0.28"/>
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#55c7f7"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5ee2a0"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f6c65b"/>
+    </marker>
+    <marker id="arrow-pink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff6f91"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b79cff"/>
+    </marker>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; letter-spacing: 0; }
+      .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+    </style>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#grid)" opacity="0.45"/>
+  <rect x="42" y="30" width="1516" height="104" rx="14" fill="#091827" stroke="#243b53" stroke-width="1.2"/>
+<text x="70" y="72" font-size="17" font-weight="820" fill="#f6c65b" text-anchor="start">ARCHITECTURE MAP 09</text>
+<text x="70" y="112" font-size="34" font-weight="840" fill="#eef7ff" text-anchor="start">流水线状态机图</text>
+<text x="430" y="88" font-size="17" font-weight="500" fill="#9fb3c8" text-anchor="start">展示对象构建 12 步、依赖顺序、可 resume 步骤，以及失败后如何重跑。</text>
+  <rect x="60" y="170" width="1480" height="700" rx="14" fill="#0a1726" stroke="#29465f" stroke-width="1.4"/>
+<text x="90" y="214" font-size="25" font-weight="850" fill="#eef7ff" text-anchor="start">对象构建 12 步</text>
+<rect x="90" y="270" width="200" height="116" rx="10" fill="#0d1c2d" stroke="#b79cff" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="90" y="270" width="7" height="116" rx="4" fill="#b79cff"/>
+<text x="114" y="304" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">1. profile</text>
+<text x="114" y="331" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">写关系分支</text>
+<line x1="290" y1="328" x2="328" y2="328" stroke="#b79cff" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-purple)"/>
+<rect x="330" y="270" width="200" height="116" rx="10" fill="#0d1c2d" stroke="#55c7f7" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="330" y="270" width="7" height="116" rx="4" fill="#55c7f7"/>
+<text x="354" y="304" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">2. preprocess</text>
+<text x="354" y="331" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">source -&gt; messages/sessions</text>
+<line x1="530" y1="328" x2="568" y2="328" stroke="#55c7f7" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-blue)"/>
+<rect x="570" y="270" width="200" height="116" rx="10" fill="#0d1c2d" stroke="#f6c65b" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="570" y="270" width="7" height="116" rx="4" fill="#f6c65b"/>
+<text x="594" y="304" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">3. redact</text>
+<text x="594" y="331" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">生成 redacted</text>
+<line x1="770" y1="328" x2="808" y2="328" stroke="#f6c65b" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-amber)"/>
+<rect x="810" y="270" width="200" height="116" rx="10" fill="#0d1c2d" stroke="#ff6f91" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="810" y="270" width="7" height="116" rx="4" fill="#ff6f91"/>
+<text x="834" y="304" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">4. analyze_fast</text>
+<text x="834" y="331" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">--resume 文本模型</text>
+<line x1="1010" y1="328" x2="1048" y2="328" stroke="#ff6f91" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-pink)"/>
+<rect x="1050" y="270" width="200" height="116" rx="10" fill="#0d1c2d" stroke="#5ee2a0" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="1050" y="270" width="7" height="116" rx="4" fill="#5ee2a0"/>
+<text x="1074" y="304" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">5. audit_fast</text>
+<text x="1074" y="331" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">不打印原文</text>
+<line x1="1250" y1="328" x2="1288" y2="328" stroke="#5ee2a0" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-green)"/>
+<rect x="1290" y="270" width="200" height="116" rx="10" fill="#0d1c2d" stroke="#2dd4bf" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="1290" y="270" width="7" height="116" rx="4" fill="#2dd4bf"/>
+<text x="1314" y="304" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">6. select_lowfreq</text>
+<text x="1314" y="331" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">筛候选</text>
+<rect x="90" y="500" width="200" height="116" rx="10" fill="#0d1c2d" stroke="#ff6f91" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="90" y="500" width="7" height="116" rx="4" fill="#ff6f91"/>
+<text x="114" y="534" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">7. analyze_lowfreq</text>
+<text x="114" y="561" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">--resume 文本模型</text>
+<line x1="290" y1="558" x2="328" y2="558" stroke="#ff6f91" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-pink)"/>
+<rect x="330" y="500" width="200" height="116" rx="10" fill="#0d1c2d" stroke="#5ee2a0" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="330" y="500" width="7" height="116" rx="4" fill="#5ee2a0"/>
+<text x="354" y="534" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">8. audit_lowfreq</text>
+<text x="354" y="561" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">不打印原文</text>
+<line x1="530" y1="558" x2="568" y2="558" stroke="#5ee2a0" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-green)"/>
+<rect x="570" y="500" width="200" height="116" rx="10" fill="#0d1c2d" stroke="#55c7f7" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="570" y="500" width="7" height="116" rx="4" fill="#55c7f7"/>
+<text x="594" y="534" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">9. build_summary</text>
+<text x="594" y="561" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">聚合摘要</text>
+<line x1="770" y1="558" x2="808" y2="558" stroke="#55c7f7" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-blue)"/>
+<rect x="810" y="500" width="200" height="116" rx="10" fill="#0d1c2d" stroke="#b79cff" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="810" y="500" width="7" height="116" rx="4" fill="#b79cff"/>
+<text x="834" y="534" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">10. merge_events</text>
+<text x="834" y="561" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">跨 session 合并</text>
+<line x1="1010" y1="558" x2="1048" y2="558" stroke="#b79cff" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-purple)"/>
+<rect x="1050" y="500" width="200" height="116" rx="10" fill="#0d1c2d" stroke="#5ee2a0" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="1050" y="500" width="7" height="116" rx="4" fill="#5ee2a0"/>
+<text x="1074" y="534" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">11. search_index</text>
+<text x="1074" y="561" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">关键词索引</text>
+<line x1="1250" y1="558" x2="1288" y2="558" stroke="#5ee2a0" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-green)"/>
+<rect x="1290" y="500" width="200" height="116" rx="10" fill="#0d1c2d" stroke="#f6c65b" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="1290" y="500" width="7" height="116" rx="4" fill="#f6c65b"/>
+<text x="1314" y="534" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">12. vector_index</text>
+<text x="1314" y="561" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">向量索引</text>
+<path d="M1370 386 C1465 422 1465 478 1370 506" fill="none" stroke="#55c7f7" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-blue)"/>
+<rect x="90" y="740" width="560" height="92" rx="10" fill="#101e2e" stroke="#29465f" stroke-width="1.4"/>
+<text x="118" y="776" font-size="19" font-weight="820" fill="#eef7ff" text-anchor="start">状态机</text>
+<rect x="210" y="752" width="90" height="34" rx="17" fill="#0b1725" stroke="#6e8399" stroke-width="1.4"/>
+<text x="255" y="775" font-size="13" font-weight="700" fill="#eef7ff" text-anchor="middle">pending</text>
+<line x1="304" y1="769" x2="350" y2="769" stroke="#6e8399" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-blue)"/>
+<rect x="360" y="752" width="88" height="34" rx="17" fill="#092033" stroke="#55c7f7" stroke-width="1.4"/>
+<text x="404" y="775" font-size="13" font-weight="700" fill="#eef7ff" text-anchor="middle">queued</text>
+<line x1="452" y1="769" x2="498" y2="769" stroke="#55c7f7" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-blue)"/>
+<rect x="508" y="752" width="92" height="34" rx="17" fill="#2a2415" stroke="#f6c65b" stroke-width="1.4"/>
+<text x="554" y="775" font-size="13" font-weight="700" fill="#f6c65b" text-anchor="middle">running</text>
+<line x1="602" y1="769" x2="650" y2="769" stroke="#f6c65b" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-amber)"/>
+<rect x="660" y="752" width="116" height="34" rx="17" fill="#10251f" stroke="#5ee2a0" stroke-width="1.4"/>
+<text x="718" y="775" font-size="13" font-weight="700" fill="#5ee2a0" text-anchor="middle">completed</text>
+<path d="M554 790 C554 830 430 830 430 792" fill="none" stroke="#ff8a80" stroke-width="2.4" opacity="1.0" stroke-dasharray="8 8" marker-end="url(#arrow-pink)"/>
+<rect x="370" y="806" width="112" height="34" rx="17" fill="#291923" stroke="#ff8a80" stroke-width="1.4"/>
+<text x="426" y="829" font-size="13" font-weight="700" fill="#ff8a80" text-anchor="middle">failed</text>
+<rect x="720" y="740" width="760" height="92" rx="10" fill="#0b1828" stroke="#f6c65b" stroke-width="1.2" opacity="0.96"/>
+<text x="738" y="770" font-size="17" font-weight="780" fill="#f6c65b" text-anchor="start">运行规则</text>
+<circle cx="742" cy="793" r="3.6" fill="#f6c65b"/>
+<text x="756" y="798" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">run-all 从第一个未完成步骤继续；analyze_fast 和 analyze_lowfreq 支持 --resume；--skip-llm 会停在 redact 后。</text>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">02 数据生命周期图</title>
+  <desc id="desc">`data/objects/&lt;对象ID&gt;/source` 到 `derived`、脱敏、分析、索引、API 和前端的完整链路。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#071625"/>
+      <stop offset="1" stop-color="#040b14"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#163047" stroke-width="0.7" opacity="0.42"/>
+    </pattern>
+    <filter id="soft-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#01050a" flood-opacity="0.28"/>
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#55c7f7"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5ee2a0"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f6c65b"/>
+    </marker>
+    <marker id="arrow-pink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff6f91"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b79cff"/>
+    </marker>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; letter-spacing: 0; }
+      .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+    </style>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#grid)" opacity="0.45"/>
+  <rect x="42" y="30" width="1516" height="104" rx="14" fill="#091827" stroke="#243b53" stroke-width="1.2"/>
+<text x="70" y="72" font-size="17" font-weight="820" fill="#5ee2a0" text-anchor="start">ARCHITECTURE MAP 02</text>
+<text x="70" y="112" font-size="34" font-weight="840" fill="#eef7ff" text-anchor="start">数据生命周期图</text>
+<text x="430" y="88" font-size="17" font-weight="500" fill="#9fb3c8" text-anchor="start">`data/objects/&lt;对象ID&gt;/source` 到 `derived`、脱敏、分析、索引、API 和前端的完整链路。</text>
+  <rect x="62" y="172" width="1476" height="684" rx="14" fill="#071423" stroke="#27435f" stroke-width="1.4"/>
+<text x="90" y="218" font-size="24" font-weight="830" fill="#eef7ff" text-anchor="start">当前对象目录内的产物链路</text>
+<path d="M90 288 Q90 278 100 278 H172 L190 300 H310 Q320 300 320 310 V402 Q320 412 310 412 H100 Q90 412 90 402 Z" fill="#0d1c2d" stroke="#55c7f7" stroke-width="1.6" filter="url(#soft-shadow)"/>
+<text x="112" y="326" font-size="18" font-weight="780" fill="#eef7ff" text-anchor="start">source</text>
+<text x="112" y="356" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">data.json</text>
+<text x="112" y="376" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">voice_transcriptions.jsonl</text>
+<text x="112" y="396" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">原始导入，只在本地读取</text>
+<line x1="336" y1="348" x2="354" y2="348" stroke="#55c7f7" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-blue)"/>
+<path d="M370 288 Q370 278 380 278 H512 L530 300 H610 Q620 300 620 310 V402 Q620 412 610 412 H380 Q370 412 370 402 Z" fill="#0d1c2d" stroke="#b79cff" stroke-width="1.6" filter="url(#soft-shadow)"/>
+<text x="392" y="326" font-size="18" font-weight="780" fill="#eef7ff" text-anchor="start">derived/raw</text>
+<text x="392" y="356" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">messages.jsonl</text>
+<text x="392" y="376" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">sessions.json</text>
+<text x="392" y="396" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">会话切分与媒体引用</text>
+<line x1="636" y1="348" x2="654" y2="348" stroke="#b79cff" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-purple)"/>
+<path d="M670 288 Q670 278 680 278 H774 L792 300 H910 Q920 300 920 310 V402 Q920 412 910 412 H680 Q670 412 670 402 Z" fill="#0d1c2d" stroke="#f6c65b" stroke-width="1.6" filter="url(#soft-shadow)"/>
+<text x="692" y="326" font-size="18" font-weight="780" fill="#eef7ff" text-anchor="start">redacted</text>
+<text x="692" y="356" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">messages_redacted.jsonl</text>
+<text x="692" y="376" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">sessions_redacted.json</text>
+<text x="692" y="396" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">云分析输入边界</text>
+<line x1="936" y1="348" x2="954" y2="348" stroke="#f6c65b" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-amber)"/>
+<path d="M970 288 Q970 278 980 278 H1074 L1092 300 H1210 Q1220 300 1220 310 V402 Q1220 412 1210 412 H980 Q970 412 970 402 Z" fill="#0d1c2d" stroke="#ff6f91" stroke-width="1.6" filter="url(#soft-shadow)"/>
+<text x="992" y="326" font-size="18" font-weight="780" fill="#eef7ff" text-anchor="start">analysis</text>
+<text x="992" y="356" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">fast_session_results.jsonl</text>
+<text x="992" y="376" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">lowfreq_results.jsonl</text>
+<text x="992" y="396" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">merged_lowfreq_events.json</text>
+<line x1="1236" y1="348" x2="1254" y2="348" stroke="#ff6f91" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-pink)"/>
+<path d="M1270 288 Q1270 278 1280 278 H1412 L1430 300 H1490 Q1500 300 1500 310 V402 Q1500 412 1490 412 H1280 Q1270 412 1270 402 Z" fill="#0d1c2d" stroke="#5ee2a0" stroke-width="1.6" filter="url(#soft-shadow)"/>
+<text x="1292" y="326" font-size="18" font-weight="780" fill="#eef7ff" text-anchor="start">serving artifacts</text>
+<text x="1292" y="356" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">analysis_summary.json</text>
+<text x="1292" y="376" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">search_index.json</text>
+<text x="1292" y="396" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">vector_index.jsonl</text>
+<path d="M795 430 C795 500 700 510 700 574" fill="none" stroke="#f6c65b" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-amber)"/>
+<rect x="540" y="572" width="320" height="118" rx="10" fill="#211b12" stroke="#f6c65b" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="540" y="572" width="7" height="118" rx="4" fill="#f6c65b"/>
+<text x="564" y="606" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">sessions_redacted.json 是云边界</text>
+<text x="564" y="633" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">fast / lowfreq / PK / Agent 文字证据只能使用脱敏会话。</text>
+<path d="M1390 430 C1390 510 1260 520 1260 594" fill="none" stroke="#5ee2a0" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-green)"/>
+<rect x="1110" y="592" width="330" height="120" rx="10" fill="#0d1c2d" stroke="#5ee2a0" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="1110" y="592" width="7" height="120" rx="4" fill="#5ee2a0"/>
+<text x="1134" y="626" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">API/front-end</text>
+<text x="1134" y="653" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">/api/summary, /api/sessions</text>
+<text x="1134" y="674" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">/api/search, /api/vector-rag/query</text>
+<text x="1134" y="695" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">web/legacy 页面只读当前对象产物</text>
+<rect x="90" y="570" width="340" height="142" rx="10" fill="#0d1c2d" stroke="#55c7f7" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="90" y="570" width="7" height="142" rx="4" fill="#55c7f7"/>
+<text x="114" y="604" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">对象切换排障</text>
+<text x="114" y="631" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">检查 /api/system/status path_info</text>
+<text x="114" y="652" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">summary、sessions、RAG 必须来自同一对象</text>
+<text x="114" y="673" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">调试 WECHAT_AI_*_PATH 会绕过对象选择</text>
+<text x="90" y="790" font-size="22" font-weight="820" fill="#eef7ff" text-anchor="start">重建规则</text>
+<text x="90" y="824" font-size="16" font-weight="500" fill="#9fb3c8" text-anchor="start">上游 source/messages/sessions 变化后，下游 redacted、analysis、summary、search_index、vector_index 都需要同步重建；否则会出现页面空、session_id 错位或对象切换后仍看到旧结果。</text>
+</svg>

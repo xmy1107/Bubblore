@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">03 隐私边界图</title>
+  <desc id="desc">明确哪些文件永远本地，哪些脱敏后才允许进入文本模型、RAG 或图片生成。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#071625"/>
+      <stop offset="1" stop-color="#040b14"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#163047" stroke-width="0.7" opacity="0.42"/>
+    </pattern>
+    <filter id="soft-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#01050a" flood-opacity="0.28"/>
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#55c7f7"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5ee2a0"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f6c65b"/>
+    </marker>
+    <marker id="arrow-pink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff6f91"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b79cff"/>
+    </marker>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; letter-spacing: 0; }
+      .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+    </style>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#grid)" opacity="0.45"/>
+  <rect x="42" y="30" width="1516" height="104" rx="14" fill="#091827" stroke="#243b53" stroke-width="1.2"/>
+<text x="70" y="72" font-size="17" font-weight="820" fill="#f6c65b" text-anchor="start">ARCHITECTURE MAP 03</text>
+<text x="70" y="112" font-size="34" font-weight="840" fill="#eef7ff" text-anchor="start">隐私边界图</text>
+<text x="430" y="88" font-size="17" font-weight="500" fill="#9fb3c8" text-anchor="start">明确哪些文件永远本地，哪些脱敏后才允许进入文本模型、RAG 或图片生成。</text>
+  <rect x="70" y="176" width="450" height="680" rx="14" fill="#20151d" stroke="#ff8a80" stroke-width="1.6"/>
+<rect x="575" y="176" width="390" height="680" rx="14" fill="#1e1a11" stroke="#f6c65b" stroke-width="1.6"/>
+<rect x="1020" y="176" width="510" height="680" rx="14" fill="#0a1e2f" stroke="#55c7f7" stroke-width="1.6"/>
+<text x="100" y="220" font-size="25" font-weight="850" fill="#ff8a80" text-anchor="start">永远本地</text>
+<text x="605" y="220" font-size="25" font-weight="850" fill="#f6c65b" text-anchor="start">本地脱敏边界</text>
+<text x="1050" y="220" font-size="25" font-weight="850" fill="#55c7f7" text-anchor="start">允许外呼的脱敏能力</text>
+<rect x="105" y="270" width="360" height="128" rx="10" fill="#291923" stroke="#ff8a80" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="105" y="270" width="7" height="128" rx="4" fill="#ff8a80"/>
+<text x="129" y="304" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">原始 source</text>
+<text x="129" y="331" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">source/data.json</text>
+<text x="129" y="352" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">source/voice_transcriptions.jsonl</text>
+<text x="129" y="373" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">原始媒体文件</text>
+<rect x="105" y="430" width="360" height="128" rx="10" fill="#291923" stroke="#ff8a80" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="105" y="430" width="7" height="128" rx="4" fill="#ff8a80"/>
+<text x="129" y="464" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">private</text>
+<text x="129" y="491" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">redaction_lexicon.json</text>
+<text x="129" y="512" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">redaction_map.json</text>
+<text x="129" y="533" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">本地显示映射，不上传</text>
+<rect x="105" y="590" width="360" height="128" rx="10" fill="#291923" stroke="#ff8a80" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="105" y="590" width="7" height="128" rx="4" fill="#ff8a80"/>
+<text x="129" y="624" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">本地密钥和配置</text>
+<text x="129" y="651" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">.env</text>
+<text x="129" y="672" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">config/agent/models.json</text>
+<text x="129" y="693" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">API Key 不进前端</text>
+<rect x="610" y="285" width="320" height="122" rx="10" fill="#28210f" stroke="#f6c65b" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="610" y="285" width="7" height="122" rx="4" fill="#f6c65b"/>
+<text x="634" y="319" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">privacy/redact.py</text>
+<text x="634" y="346" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">用词表和规则替换敏感值</text>
+<text x="634" y="367" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">生成 messages/sessions redacted</text>
+<rect x="610" y="455" width="320" height="138" rx="10" fill="#28210f" stroke="#f6c65b" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="610" y="455" width="7" height="138" rx="4" fill="#f6c65b"/>
+<text x="634" y="489" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">云分析唯一聊天输入</text>
+<text x="634" y="516" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">derived/sessions_redacted.json</text>
+<text x="634" y="537" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">derived/messages_redacted.jsonl</text>
+<text x="634" y="558" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">脱敏占位符可进入提示词</text>
+<rect x="1055" y="255" width="410" height="132" rx="10" fill="#0d1c2d" stroke="#55c7f7" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="1055" y="255" width="7" height="132" rx="4" fill="#55c7f7"/>
+<text x="1079" y="289" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">文本 Provider</text>
+<text x="1079" y="316" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">fast / lowfreq / PK / Agent 文字回答</text>
+<text x="1079" y="337" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">只接收脱敏 session、summary、证据片段</text>
+<rect x="1055" y="430" width="410" height="132" rx="10" fill="#0d1c2d" stroke="#5ee2a0" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="1055" y="430" width="7" height="132" rx="4" fill="#5ee2a0"/>
+<text x="1079" y="464" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">RAG / embedding</text>
+<text x="1079" y="491" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">search_index 和 vector_index 基于脱敏数据</text>
+<text x="1079" y="512" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">远端 embedding 也只看脱敏文本</text>
+<rect x="1055" y="605" width="410" height="132" rx="10" fill="#0d1c2d" stroke="#ff6f91" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="1055" y="605" width="7" height="132" rx="4" fill="#ff6f91"/>
+<text x="1079" y="639" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">图片 Provider</text>
+<text x="1079" y="666" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">漫画、插画、海报、头像、表情包</text>
+<text x="1079" y="687" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">默认不发送原始媒体；失败返回可读边界</text>
+<line x1="465" y1="334" x2="610" y2="334" stroke="#ff8a80" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-amber)"/>
+<line x1="465" y1="494" x2="610" y2="494" stroke="#ff8a80" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-amber)"/>
+<line x1="930" y1="512" x2="1055" y2="320" stroke="#f6c65b" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-blue)"/>
+<line x1="930" y1="512" x2="1055" y2="496" stroke="#f6c65b" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-green)"/>
+<line x1="930" y1="512" x2="1055" y2="670" stroke="#f6c65b" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-pink)"/>
+<rect x="575" y="742" width="390" height="92" rx="10" fill="#0b1828" stroke="#f6c65b" stroke-width="1.2" opacity="0.96"/>
+<text x="593" y="772" font-size="17" font-weight="780" fill="#f6c65b" text-anchor="start">检查点</text>
+<circle cx="597" cy="795" r="3.6" fill="#f6c65b"/>
+<text x="611" y="800" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">审计命令不打印原始聊天；llm_raw_* 抽查脱敏占位符；private 目录和 .env 保持 G</text>
+<text x="611" y="820" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">it 忽略。</text>
+</svg>

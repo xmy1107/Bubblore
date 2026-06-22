@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">10 部署/运行图</title>
+  <desc id="desc">本机模式、局域网模式、浏览器访问、API Key/.env、本地数据目录和外部 Provider 的运行关系。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#071625"/>
+      <stop offset="1" stop-color="#040b14"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#163047" stroke-width="0.7" opacity="0.42"/>
+    </pattern>
+    <filter id="soft-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#01050a" flood-opacity="0.28"/>
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#55c7f7"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5ee2a0"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f6c65b"/>
+    </marker>
+    <marker id="arrow-pink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff6f91"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b79cff"/>
+    </marker>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; letter-spacing: 0; }
+      .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+    </style>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#grid)" opacity="0.45"/>
+  <rect x="42" y="30" width="1516" height="104" rx="14" fill="#091827" stroke="#243b53" stroke-width="1.2"/>
+<text x="70" y="72" font-size="17" font-weight="820" fill="#2dd4bf" text-anchor="start">ARCHITECTURE MAP 10</text>
+<text x="70" y="112" font-size="34" font-weight="840" fill="#eef7ff" text-anchor="start">部署/运行图</text>
+<text x="430" y="88" font-size="17" font-weight="500" fill="#9fb3c8" text-anchor="start">本机模式、局域网模式、浏览器访问、API Key/.env、本地数据目录和外部 Provider 的运行关系。</text>
+  <rect x="110" y="220" width="300" height="132" rx="10" fill="#0d1c2d" stroke="#55c7f7" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="110" y="220" width="7" height="132" rx="4" fill="#55c7f7"/>
+<text x="134" y="254" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">浏览器</text>
+<text x="134" y="281" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">访问 http://127.0.0.1:8000</text>
+<text x="134" y="302" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">可信局域网访问主机 IP:8000</text>
+<rect x="610" y="205" width="380" height="162" rx="10" fill="#0d1c2d" stroke="#5ee2a0" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="610" y="205" width="7" height="162" rx="4" fill="#5ee2a0"/>
+<text x="634" y="239" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">FastAPI 服务</text>
+<text x="634" y="266" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">uv run uvicorn wechat_relationship_ai.api:app</text>
+<text x="634" y="287" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">本机：--host 127.0.0.1</text>
+<text x="634" y="308" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">局域网：--host 0.0.0.0</text>
+<rect x="1180" y="220" width="300" height="132" rx="10" fill="#0d1c2d" stroke="#ff6f91" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="1180" y="220" width="7" height="132" rx="4" fill="#ff6f91"/>
+<text x="1204" y="254" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">外部 Provider</text>
+<text x="1204" y="281" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">text_provider</text>
+<text x="1204" y="302" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">image_provider</text>
+<text x="1204" y="323" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">可选 embedding provider</text>
+<line x1="410" y1="286" x2="610" y2="286" stroke="#55c7f7" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-blue)"/>
+<line x1="990" y1="286" x2="1180" y2="286" stroke="#ff6f91" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-pink)"/>
+<rect x="190" y="520" width="300" height="150" rx="10" fill="#0d1c2d" stroke="#b79cff" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="190" y="520" width="7" height="150" rx="4" fill="#b79cff"/>
+<text x="214" y="554" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">本地配置</text>
+<text x="214" y="581" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">.env</text>
+<text x="214" y="602" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">config/agent/models.json</text>
+<text x="214" y="623" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">API Key 不提交</text>
+<rect x="650" y="500" width="300" height="190" rx="10" fill="#0d1c2d" stroke="#f6c65b" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="650" y="500" width="7" height="190" rx="4" fill="#f6c65b"/>
+<text x="674" y="534" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">本地对象数据</text>
+<text x="674" y="561" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">data/objects/current_object.json</text>
+<text x="674" y="582" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">data/objects/&lt;对象ID&gt;/source</text>
+<text x="674" y="603" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">private</text>
+<text x="674" y="624" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">derived</text>
+<rect x="1110" y="520" width="300" height="150" rx="10" fill="#0d1c2d" stroke="#2dd4bf" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="1110" y="520" width="7" height="150" rx="4" fill="#2dd4bf"/>
+<text x="1134" y="554" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">运行产物</text>
+<text x="1134" y="581" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">pk_sessions</text>
+<text x="1134" y="602" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">agent_runs</text>
+<text x="1134" y="623" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">agent_artifacts</text>
+<text x="1134" y="644" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">generated_images</text>
+<path d="M800 367 C800 430 800 450 800 500" fill="none" stroke="#5ee2a0" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-amber)"/>
+<line x1="490" y1="595" x2="650" y2="595" stroke="#b79cff" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-amber)"/>
+<line x1="950" y1="595" x2="1110" y2="595" stroke="#f6c65b" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-green)"/>
+<rect x="80" y="780" width="1440" height="88" rx="12" fill="#0a1726" stroke="#29465f" stroke-width="1.4"/>
+<text x="112" y="818" font-size="21" font-weight="830" fill="#eef7ff" text-anchor="start">启动前检查</text>
+<text x="112" y="850" font-size="16" font-weight="500" fill="#9fb3c8" text-anchor="start">uv sync；需要 /refactor 时才 npm run frontend:build；/health 返回 ok；/api/system/status 能看到当前对象、文件路径和 Provider 状态。不要把局域网服务暴露到公网。</text>
+</svg>

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">04 对象工作区结构图</title>
+  <desc id="desc">解释 `source/`、`private/`、`derived/`、`current_object.json` 和 `.env` 如何共同决定当前对象。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#071625"/>
+      <stop offset="1" stop-color="#040b14"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#163047" stroke-width="0.7" opacity="0.42"/>
+    </pattern>
+    <filter id="soft-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#01050a" flood-opacity="0.28"/>
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#55c7f7"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5ee2a0"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f6c65b"/>
+    </marker>
+    <marker id="arrow-pink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff6f91"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b79cff"/>
+    </marker>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; letter-spacing: 0; }
+      .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+    </style>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#grid)" opacity="0.45"/>
+  <rect x="42" y="30" width="1516" height="104" rx="14" fill="#091827" stroke="#243b53" stroke-width="1.2"/>
+<text x="70" y="72" font-size="17" font-weight="820" fill="#b79cff" text-anchor="start">ARCHITECTURE MAP 04</text>
+<text x="70" y="112" font-size="34" font-weight="840" fill="#eef7ff" text-anchor="start">对象工作区结构图</text>
+<text x="430" y="88" font-size="17" font-weight="500" fill="#9fb3c8" text-anchor="start">解释 `source/`、`private/`、`derived/`、`current_object.json` 和 `.env` 如何共同决定当前对象。</text>
+  <rect x="76" y="172" width="560" height="706" rx="14" fill="#0a1726" stroke="#29465f" stroke-width="1.4"/>
+<text x="108" y="218" font-size="25" font-weight="850" fill="#eef7ff" text-anchor="start">对象工作区</text>
+<path d="M116 278 Q116 268 126 268 H258 L276 290 H566 Q576 290 576 300 V378 Q576 388 566 388 H126 Q116 388 116 378 Z" fill="#0d1c2d" stroke="#55c7f7" stroke-width="1.6" filter="url(#soft-shadow)"/>
+<text x="138" y="316" font-size="18" font-weight="780" fill="#eef7ff" text-anchor="start">data/objects/&lt;对象ID&gt;/source</text>
+<text x="138" y="346" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">data.json</text>
+<text x="138" y="366" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">voice_transcriptions.jsonl</text>
+<path d="M116 444 Q116 434 126 434 H258 L276 456 H566 Q576 456 576 466 V544 Q576 554 566 554 H126 Q116 554 116 544 Z" fill="#0d1c2d" stroke="#ff8a80" stroke-width="1.6" filter="url(#soft-shadow)"/>
+<text x="138" y="482" font-size="18" font-weight="780" fill="#eef7ff" text-anchor="start">data/objects/&lt;对象ID&gt;/private</text>
+<text x="138" y="512" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">redaction_lexicon.json</text>
+<text x="138" y="532" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">redaction_map.json</text>
+<path d="M116 610 Q116 600 126 600 H258 L276 622 H566 Q576 622 576 632 V772 Q576 782 566 782 H126 Q116 782 116 772 Z" fill="#0d1c2d" stroke="#5ee2a0" stroke-width="1.6" filter="url(#soft-shadow)"/>
+<text x="138" y="648" font-size="18" font-weight="780" fill="#eef7ff" text-anchor="start">data/objects/&lt;对象ID&gt;/derived</text>
+<text x="138" y="678" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">relationship_profile.json</text>
+<text x="138" y="698" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">messages/sessions + redacted</text>
+<text x="138" y="718" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">analysis/rag/pk_sessions/agent_runs</text>
+<text x="138" y="738" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">agent_artifacts/generated_images</text>
+<rect x="690" y="172" width="840" height="706" rx="14" fill="#0a1726" stroke="#29465f" stroke-width="1.4"/>
+<text x="722" y="218" font-size="25" font-weight="850" fill="#eef7ff" text-anchor="start">当前对象选择顺序</text>
+<rect x="730" y="270" width="330" height="130" rx="10" fill="#0d1c2d" stroke="#b79cff" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="730" y="270" width="7" height="130" rx="4" fill="#b79cff"/>
+<rect x="1002" y="284" width="36" height="24" rx="12" fill="#07111f" stroke="#b79cff" stroke-width="1.4"/>
+<text x="1020" y="302" font-size="12" font-weight="700" fill="#eef7ff" text-anchor="middle">1</text>
+<text x="754" y="304" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">1. 环境变量优先</text>
+<text x="754" y="331" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">WECHAT_AI_ACTIVE_OBJECT_ID</text>
+<text x="754" y="352" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">适合调试或命令行指定</text>
+<rect x="730" y="450" width="330" height="130" rx="10" fill="#0d1c2d" stroke="#55c7f7" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="730" y="450" width="7" height="130" rx="4" fill="#55c7f7"/>
+<rect x="1002" y="464" width="36" height="24" rx="12" fill="#07111f" stroke="#55c7f7" stroke-width="1.4"/>
+<text x="1020" y="482" font-size="12" font-weight="700" fill="#eef7ff" text-anchor="middle">2</text>
+<text x="754" y="484" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">2. current_object.json</text>
+<text x="754" y="511" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">data/objects/current_object.json</text>
+<text x="754" y="532" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">配置页激活对象时写入</text>
+<rect x="730" y="630" width="330" height="130" rx="10" fill="#0d1c2d" stroke="#f6c65b" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="730" y="630" width="7" height="130" rx="4" fill="#f6c65b"/>
+<rect x="1002" y="644" width="36" height="24" rx="12" fill="#07111f" stroke="#f6c65b" stroke-width="1.4"/>
+<text x="1020" y="662" font-size="12" font-weight="700" fill="#eef7ff" text-anchor="middle">3</text>
+<text x="754" y="664" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">3. 没有当前对象</text>
+<text x="754" y="691" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">API 状态页提示缺对象或缺派生产物</text>
+<text x="754" y="712" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">页面显示空状态</text>
+<rect x="1130" y="334" width="320" height="166" rx="10" fill="#0d1c2d" stroke="#5ee2a0" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="1130" y="334" width="7" height="166" rx="4" fill="#5ee2a0"/>
+<text x="1154" y="368" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">ObjectPaths</text>
+<text x="1154" y="395" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">source_dir / private_dir / derived_dir</text>
+<text x="1154" y="416" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">summary / sessions / rag / runs</text>
+<text x="1154" y="437" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">所有 services 和 stores 共用</text>
+<rect x="1130" y="566" width="320" height="166" rx="10" fill="#0d1c2d" stroke="#ff6f91" stroke-width="1.7" filter="url(#soft-shadow)"/>
+<rect x="1130" y="566" width="7" height="166" rx="4" fill="#ff6f91"/>
+<text x="1154" y="600" font-size="19" font-weight="780" fill="#eef7ff" text-anchor="start">切对象实际切了什么</text>
+<text x="1154" y="627" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">API 读写路径</text>
+<text x="1154" y="648" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">PK/Agent run 输出</text>
+<text x="1154" y="669" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">RAG 和图片产物目录</text>
+<text x="1154" y="690" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">缓存需要清理</text>
+<line x1="1060" y1="335" x2="1130" y2="400" stroke="#b79cff" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-green)"/>
+<line x1="1060" y1="515" x2="1130" y2="400" stroke="#55c7f7" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-green)"/>
+<line x1="1290" y1="500" x2="1290" y2="566" stroke="#5ee2a0" stroke-width="2.4" opacity="1.0" marker-end="url(#arrow-pink)"/>
+<rect x="690" y="785" width="760" height="78" rx="10" fill="#0b1828" stroke="#f6c65b" stroke-width="1.2" opacity="0.96"/>
+<text x="708" y="815" font-size="17" font-weight="780" fill="#f6c65b" text-anchor="start">维护规则</text>
+<circle cx="712" cy="838" r="3.6" fill="#f6c65b"/>
+<text x="726" y="843" font-size="14" font-weight="500" fill="#9fb3c8" text-anchor="start">常规运行避免写死 WECHAT_AI_*_PATH 平铺覆盖项，保持所有服务跟随 active object。</text>
+</svg>

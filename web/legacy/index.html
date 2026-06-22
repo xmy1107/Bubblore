@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bubblore</title>
+    <!-- We prefer local styles or standard system fonts to preserve maximum private performance -->
+    <link rel="stylesheet" href="/static/legacy/styles.css?v=20260617-home-glow-v2" />
+  </head>
+  <body class="sidebar-collapsed">
+    <!-- Ocean Ambient Canvas Background -->
+    <canvas id="oceanCanvas" class="ocean-bg"></canvas>
+
+    <header class="topbar" id="appSidebar">
+      <button id="homeButton" class="topbar-logo home-button" type="button" title="回到主页">
+        <div class="logo-icon"></div>
+        <span class="sr-only">回到主页</span>
+      </button>
+
+      <p id="status" class="status-indicator sidebar-connection">连接中...</p>
+
+      <nav class="entry-nav" aria-label="主要入口">
+        <button class="nav-tab active" data-page-target="agent" id="nav-agent" title="Agent">
+          <svg class="w-4 h-4 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="M4.93 19.07l2.83-2.83"/><path d="M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg>
+          <span class="nav-label">Agent</span>
+        </button>
+        <button class="nav-tab" data-page-target="overview" id="nav-overview" title="总览">
+          <svg class="w-4 h-4 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span class="nav-label">总览</span>
+        </button>
+        <button class="nav-tab" data-page-target="query" id="nav-query" title="搜索">
+          <svg class="w-4 h-4 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="nav-label">搜索</span>
+        </button>
+        <button class="nav-tab" data-page-target="pk" id="nav-pk" title="PK 对抗">
+          <svg class="w-4 h-4 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span class="nav-label">PK 对抗</span>
+        </button>
+        <button class="nav-tab" data-page-target="map" id="nav-map" title="性格特质">
+          <svg class="w-4 h-4 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+          <span class="nav-label">性格特质</span>
+        </button>
+        <button class="nav-tab" data-page-target="config" id="nav-config" title="配置">
+          <svg class="w-4 h-4 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.05.05a2 2 0 0 1-2.83 2.83l-.05-.05a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 0 1-4 0v-.08a1.7 1.7 0 0 0-1.03-1.56 1.7 1.7 0 0 0-1.87.34l-.05.05a2 2 0 0 1-2.83-2.83l.05-.05A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 0 1 0-4h.04A1.7 1.7 0 0 0 4.6 8.94a1.7 1.7 0 0 0-.34-1.87l-.05-.05a2 2 0 0 1 2.83-2.83l.05.05c.49.49 1.22.64 1.87.34A1.7 1.7 0 0 0 10 3.02V3a2 2 0 0 1 4 0v.02c0 .7.41 1.33 1.03 1.56.65.3 1.38.15 1.87-.34l.05-.05a2 2 0 0 1 2.83 2.83l-.05.05c-.49.49-.64 1.22-.34 1.87.23.62.86 1.03 1.56 1.03H21a2 2 0 0 1 0 4h-.05c-.7 0-1.33.41-1.55 1.03Z"/></svg>
+          <span class="nav-label">配置</span>
+        </button>
+        <button id="systemStatusButton" class="status-button nav-tab" type="button" title="系统状态">
+          <svg class="w-4 h-4 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M7.5 17.5h9"/></svg>
+          <span class="nav-label">系统状态</span>
+        </button>
+      </nav>
+
+      <button id="sidebarToggle" class="sidebar-toggle" type="button" title="展开侧栏" aria-label="展开侧栏" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/><path d="M3 18l6-6-6-6"/></svg>
+      </button>
+    </header>
+
+    <main class="layout">
+      <!-- 1. OVERVIEW PAGE -->
+      <section class="page" data-page="overview" aria-label="总览">
+        <!-- Dashboard Score Grid -->
+        <section class="overview">
+          <div class="metric-card bg-ocean-card">
+            <div class="metric-info">
+              <span class="metric-title">互动 Sessions</span>
+              <strong id="sessionCount" class="metric-val text-neon-blue">--</strong>
+            </div>
+            <div class="metric-icon-wrap bg-blue-glow">
+              <svg class="metric-icon text-neon-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+          </div>
+
+          <div class="metric-card bg-ocean-card">
+            <div class="metric-info">
+              <span class="metric-title">分析事件 Findings</span>
+              <strong id="findingCount" class="metric-val text-neon-yellow">--</strong>
+            </div>
+            <div class="metric-icon-wrap bg-yellow-glow">
+              <svg class="metric-icon text-neon-yellow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+          </div>
+
+          <div class="metric-card bg-ocean-card">
+            <div class="metric-info">
+              <span class="metric-title" data-profile-label="closeness">甜度</span>
+              <strong id="sweetnessAvg" class="metric-val text-neon-red">--</strong>
+            </div>
+            <div class="metric-icon-wrap bg-red-glow">
+              <svg class="metric-icon text-neon-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+          </div>
+
+          <div class="metric-card bg-ocean-card">
+            <div class="metric-info">
+              <span class="metric-title">疏离冷淡度</span>
+              <strong id="coldnessAvg" class="metric-val text-neon-slate">--</strong>
+            </div>
+            <div class="metric-icon-wrap bg-slate-glow">
+              <svg class="metric-icon text-neon-slate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- Trend Chart Section -->
+        <section class="panel chart-panel glassmorphic">
+            <div class="panel-head">
+              <div class="panel-title-wrap">
+                <span class="panel-tag tag-blue">曲线趋势</span>
+              </div>
+            <div class="panel-actions">
+              <label for="metricSelect" class="sr-only">指标选择</label>
+              <select id="metricSelect" class="custom-select">
+                <option value="sweetness_score">关系甜度</option>
+                <option value="care_score">关心程度</option>
+                <option value="coldness_score">冷淡指数</option>
+                <option value="user_a_emotion_score">用户 A 情绪值</option>
+                <option value="user_b_emotion_score">用户 B 情绪值</option>
+              </select>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="trendCanvas"></canvas>
+            <div id="trendTooltip" class="chart-tooltip hidden"></div>
+          </div>
+        </section>
+
+        <!-- Dynamic Grid Lists -->
+        <section class="grid-dual">
+          <!-- Sessions Panel -->
+          <div class="panel glassmorphic">
+            <div class="panel-head">
+              <div class="panel-title-wrap">
+                <span class="panel-tag tag-blue">交互段</span>
+              </div>
+              <div class="controls-group">
+                <select id="flagFilter" class="custom-select select-sm">
+                  <option value="">全部 Flags</option>
+                </select>
+                <select id="sessionOrder" class="custom-select select-sm">
+                  <option value="time">时间排序</option>
+                  <option value="coldness_score">冷淡度高</option>
+                  <option value="sweetness_score">甜度极高</option>
+                  <option value="care_score">相互关怀</option>
+                </select>
+              </div>
+            </div>
+            <div id="sessionList" class="list scrollable-list">
+              <div class="empty">加载会话中...</div>
+            </div>
+          </div>
+
+          <!-- Findings Panel -->
+          <div class="panel glassmorphic">
+            <div class="panel-head">
+              <div class="panel-title-wrap">
+                <span class="panel-tag tag-yellow">低频事件</span>
+              </div>
+              <div class="controls-group">
+                <select id="findingFilter" class="custom-select select-sm">
+                  <option value="">事件发现分类</option>
+                </select>
+                <div class="input-with-label">
+                  <label for="severityFilter">阈值：</label>
+                  <input id="severityFilter" type="number" min="0" max="100" value="75" class="custom-input input-sm" />
+                </div>
+              </div>
+            </div>
+            <div id="findingList" class="list scrollable-list">
+              <div class="empty">加载行为发现中...</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Session Details Panel -->
+        <section class="panel detail-panel glassmorphic">
+          <div class="panel-head border-bottom">
+            <div class="panel-title-wrap">
+              <span class="panel-tag tag-red">会话证据流</span>
+            </div>
+            <span id="detailTitle" class="detail-subtitle text-orange">点击会话查看深度解析</span>
+          </div>
+          <div id="detailBody" class="detail-body">
+            <div class="empty flex-center py-20">
+              <div class="empty-icon-waves"></div>
+              <p>请在上方点击任意会话或异常发现，加载精细化会话指标、事件复盘及脱敏对话证据流。</p>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- 2. CONFIG PAGE -->
+      <section class="page" data-page="config" aria-label="配置">
+        <section class="panel config-workspace glassmorphic-dark">
+          <div class="panel-head border-bottom">
+            <div class="panel-title-wrap">
+              <span class="panel-tag tag-navy">配置</span>
+            </div>
+            <div class="controls-group">
+              <button id="objectCreateButton" class="btn btn-navy btn-sm" type="button">配置对象</button>
+              <button id="agentConfigSaveButton" class="btn btn-primary btn-sm" type="button">保存配置</button>
+              <button id="agentConfigReloadButton" class="btn btn-navy btn-sm" type="button">重新载入</button>
+            </div>
+          </div>
+
+          <div class="config-layout-grid">
+            <div class="config-editor">
+              <div class="panel-sub-title">USER.md</div>
+              <textarea id="agentUserConfigInput" class="custom-textarea config-textarea" rows="8" placeholder="当前用户身份、关系侧、偏好..."></textarea>
+
+              <div class="config-row-title">
+                <div class="panel-sub-title">SOUL.md</div>
+                <select id="agentSoulTemplateSelect" class="custom-select select-sm">
+                  <option value="default">默认</option>
+                  <option value="incendiary">拱火</option>
+                  <option value="psychologist">心理分析师</option>
+                  <option value="custom">自定义</option>
+                </select>
+              </div>
+              <textarea id="agentSoulConfigInput" class="custom-textarea config-textarea soul" rows="14" placeholder="Agent 人格、边界和输出方式..."></textarea>
+              <div id="agentConfigStatus" class="text-hint">配置会保存到本机 config/agent/。</div>
+            </div>
+
+            <div class="config-history border-left">
+              <div class="panel-sub-title">模型选择</div>
+              <div class="config-history-card config-models-card">
+                <div class="config-model-row">
+                  <label for="configTextProvider">统一文本模型</label>
+                  <select id="configTextProvider" class="custom-select select-sm select-provider">
+                    <option value="deepseek">DeepSeek</option>
+                    <option value="autocode">Autocode</option>
+                    <option value="apimart">APIMART</option>
+                  </select>
+                  <input id="configTextModel" type="text" list="llmModelOptions" placeholder="Agent / 性格 / PK 共用" class="custom-input input-sm input-model" />
+                </div>
+                <div id="configTextProviderFields" class="config-provider-fields"></div>
+                <div class="config-model-row">
+                  <label for="configImageProvider">图片生成</label>
+                  <select id="configImageProvider" class="custom-select select-sm select-provider">
+                    <option value="autocode">Autocode</option>
+                    <option value="apimart">APIMART</option>
+                  </select>
+                  <input id="configImageModel" type="text" list="imageModelOptions" placeholder="gpt-image-2-official" class="custom-input input-sm input-model" />
+                </div>
+                <div id="configImageProviderFields" class="config-provider-fields"></div>
+                <div class="config-model-row config-model-row-wide">
+                  <label for="configEmbeddingModel">向量检索</label>
+                  <input id="configEmbeddingModel" type="text" list="embeddingModelOptions" placeholder="index default" class="custom-input input-sm input-model" />
+                </div>
+                <datalist id="llmModelOptions">
+                  <option value="deepseek-v4-pro"></option>
+                  <option value="gpt-5.5"></option>
+                </datalist>
+                <datalist id="imageModelOptions">
+                  <option value="gpt-image-2-official"></option>
+                  <option value="gpt-image-2"></option>
+                  <option value="gpt-image-1.5"></option>
+                  <option value="gpt-image-1"></option>
+                  <option value="dall-e-3"></option>
+                </datalist>
+                <datalist id="embeddingModelOptions">
+                  <option value="hashing"></option>
+                  <option value="models/bge-small-zh-v1.5"></option>
+                  <option value="BAAI/bge-small-zh-v1.5"></option>
+                </datalist>
+              </div>
+
+              <div class="panel-sub-title">隐私授权</div>
+              <div class="config-history-card config-privacy-card">
+                <label class="config-toggle-row" for="configAllowRawTextContext">
+                  <input id="configAllowRawTextContext" type="checkbox" />
+                  <span>允许大模型读取本地文本原文</span>
+                </label>
+                <div class="config-provider-note">开启后，Agent 检索命中时可把当前对象的未脱敏文本上下文发送给文本模型；默认关闭。</div>
+              </div>
+
+              <div class="panel-sub-title">历史导入</div>
+              <div class="config-history-card">
+                <span class="panel-tag tag-purple">PK</span>
+                <div class="history-load-row">
+                  <div id="pkHistoryPicker" class="history-picker">
+                    <button id="pkHistoryToggle" class="history-toggle" type="button" aria-haspopup="listbox" aria-expanded="false">
+                      <span id="pkHistoryLabel">加载历史 PK 记录</span>
+                      <span class="history-caret">▾</span>
+                    </button>
+                    <div id="pkHistoryMenu" class="history-menu hidden" role="listbox"></div>
+                    <select id="pkLoadSelect" class="sr-only" tabindex="-1" aria-hidden="true">
+                      <option value="">加载历史 PK 记录</option>
+                    </select>
+                  </div>
+                  <button id="pkLoadButton" class="btn btn-navy btn-sm">加载</button>
+                </div>
+              </div>
+
+              <div class="config-history-card">
+                <span class="panel-tag tag-navy">Agent</span>
+                <div class="history-load-row">
+                  <div id="agentHistoryPicker" class="history-picker history-picker-wide">
+                    <button id="agentHistoryToggle" class="history-toggle" type="button" aria-haspopup="listbox" aria-expanded="false">
+                      <span id="agentHistoryLabel">载入历史剖析 Run</span>
+                      <span class="history-caret">▾</span>
+                    </button>
+                    <div id="agentHistoryMenu" class="history-menu hidden" role="listbox"></div>
+                    <select id="agentRunSelect" class="sr-only" tabindex="-1" aria-hidden="true">
+                      <option value="">载入历史剖析 Run</option>
+                    </select>
+                  </div>
+                  <button id="agentLoadButton" class="btn btn-navy btn-sm">加载</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- 3. TRAIT & EVENT GRAPH PAGE -->
+      <section class="page" data-page="map" aria-label="性格特质">
+        <section class="trait-event-stage">
+          <div class="bubble-space-container">
+            <div class="trait-event-board">
+              <!-- Left Side: Participant A Traits -->
+              <div class="bubble-column" id="colParticipantA">
+                <div class="column-title flex-center gap-1.5 text-neon-blue">
+                  <span class="badge border-blue"><span data-profile-label="participant-a">用户 A</span> 特质</span>
+                </div>
+                <div id="participantATraitBubbles" class="bubble-cloud side-a"></div>
+                <div id="participantATraitProgress" class="trait-progress-list side-a"></div>
+              </div>
+
+              <!-- Center Side: Interaction Events -->
+              <div class="bubble-column event-column" id="colEvents">
+                <div class="column-title event-column-title flex-center gap-1.5 text-neon-yellow">
+                  <span class="badge border-yellow">核心碰撞事件</span>
+                  <div class="input-with-label graph-threshold-inline">
+                    <label for="graphSeverityFilter">阈值</label>
+                    <input id="graphSeverityFilter" type="number" min="0" max="100" value="75" class="custom-input input-sm" />
+                  </div>
+                </div>
+                <div id="eventBubbles" class="bubble-cloud event-cloud"></div>
+              </div>
+
+              <!-- Right Side: Participant B Traits -->
+              <div class="bubble-column" id="colParticipantB">
+                <div class="column-title flex-center gap-1.5 text-neon-red">
+                  <span class="badge border-red"><span data-profile-label="participant-b">用户 B</span> 特质</span>
+                </div>
+                <div id="participantBTraitBubbles" class="bubble-cloud side-b"></div>
+                <div id="participantBTraitProgress" class="trait-progress-list side-b"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Collision Detail Output -->
+        <section class="panel collision-insight-panel glassmorphic-dark">
+          <div class="collision-insight">
+            <div class="section-title">
+              <div class="bullet"></div>
+              <h3>关联分析 & 气泡定位证据</h3>
+            </div>
+            <div id="eventDetailBody" class="detail-body">
+              <div class="empty">请轻点上方中间的黄色重要事件气泡，激活两翼性格特质发光，并获取该事件的完整总结、严重指数及脱敏证据。</div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- 4. QUERY RAG PAGE -->
+      <section class="page" data-page="query" aria-label="搜索">
+        <div class="query-layout-grid">
+          <!-- RAG search input -->
+          <section class="panel search-panel glassmorphic">
+            <div class="panel-head">
+              <div class="panel-title-wrap">
+                <span class="panel-tag tag-blue">聊天记录片段</span>
+              </div>
+              <div class="search-controls">
+                <input id="searchInput" type="search" placeholder="输入聊天场景的语义提问（例如：冷淡、情绪爆发、真诚和好、关系风险）..." class="custom-input search-input" />
+                <select id="searchType" class="custom-select select-search">
+                  <option value="">全部类型级</option>
+                  <option value="message_window">消息片段</option>
+                  <option value="session_analysis">会话深度诊断</option>
+                  <option value="finding">发现事件记录</option>
+                </select>
+                <button id="searchButton" class="btn btn-primary">
+                  <svg class="w-4 h-4 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  搜索
+                </button>
+              </div>
+            </div>
+            <div id="searchResults" class="search-results grid-bento">
+              <div class="empty py-16">输入要查询的关系事件或关键词，系统会使用本地向量索引匹配相关脱敏证据片段。</div>
+            </div>
+          </section>
+
+          <!-- Query Session Reference Details -->
+          <section class="panel detail-panel query-detail-panel glassmorphic">
+            <div class="panel-head border-bottom">
+              <div class="panel-title-wrap">
+                <span class="panel-tag tag-red">回溯分析</span>
+              </div>
+              <span id="queryDetailTitle" class="detail-subtitle text-orange">未选定关联 RAG 会话</span>
+            </div>
+            <div id="queryDetailBody" class="detail-body query-detail-body">
+              <div class="empty">在上方卡片点击后，可查看对应会话分析、双方情绪参数和脱敏证据上下文。</div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- 5. PK MODE PAGE -->
+      <section class="page" data-page="pk" aria-label="PK 模式">
+        <section class="panel pk-workspace glassmorphic-dark">
+          <div class="panel-head">
+            <div class="panel-title-wrap">
+              <span class="panel-tag tag-purple">观点对抗</span>
+            </div>
+          </div>
+
+          <div class="pk-meter-hero">
+            <div class="support-meter" aria-label="AI 支持度量衡">
+              <div class="meter-wrapper">
+                <div class="shockwaves-bg">
+                  <div class="pulse-wave-left" id="pulseWaveLeft"></div>
+                  <div class="pulse-wave-right" id="pulseWaveRight"></div>
+                </div>
+
+                <div class="support-track">
+                  <span id="pkSupportMarker" class="support-marker" style="--support: 50%">
+                    <span class="sparkle-point"></span>
+                    <span class="shockwave-ring ring-blue"></span>
+                    <span class="shockwave-ring ring-red"></span>
+                    <span class="clash-flash"></span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="support-labels">
+                <div class="label-side side-blue">
+                  <span class="label-heading" data-profile-label="support-negative">左侧 · 用户 A</span>
+                </div>
+                <div class="label-center">
+                  <strong id="pkSupportText" class="value-highlight">天平中立 0.0</strong>
+                </div>
+                <div class="label-side side-red">
+                  <span class="label-heading" data-profile-label="support-positive">右侧 · 用户 B</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Initial Start Screen (if no session active) -->
+          <div class="pk-layout active">
+            <!-- Left inputs panel -->
+            <div class="pk-inputs">
+              <div class="chat-composer-shell pk-chat-composer">
+                <textarea id="pkRoundInput" rows="2" class="chat-composer-input" placeholder="补充争议内容 / 今日对峙点"></textarea>
+                <div class="chat-composer-bar">
+                  <div class="chat-composer-tools">
+                    <label class="chat-icon-button" for="pkImageInput" title="上传图片">
+                      <span aria-hidden="true">+</span>
+                      <span class="sr-only">上传图片</span>
+                    </label>
+                    <input id="pkImageInput" class="sr-only" type="file" accept="image/*" multiple />
+                    <span id="pkAttachmentLabel" class="attachment-label"></span>
+                  </div>
+                  <div class="dot-group composer-perspective" aria-label="观点来源与评估视角">
+                    <button class="dot-option active" data-pk-perspective="joint">
+                      <span class="dot-icon"></span>
+                      中立
+                    </button>
+                    <button class="dot-option" data-pk-perspective="participant_a">
+                      <span class="dot-icon bg-blue"></span>
+                      男方
+                    </button>
+                    <button class="dot-option" data-pk-perspective="participant_b">
+                      <span class="dot-icon bg-red"></span>
+                      女方
+                    </button>
+                  </div>
+                  <button id="pkRoundButton" class="chat-send-button" title="提交评估">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    <span class="sr-only">提交评估</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right results panel with interactive support animation -->
+            <div class="pk-output border-left">
+              <div id="pkStartScreen" class="pk-start-screen flex-center py-20">
+                <div class="pk-start-illustration">
+                  <div class="shockwave wave-blue-pulse"></div>
+                  <div class="shockwave wave-red-pulse"></div>
+                  <div class="collision-flash"></div>
+                </div>
+                <button id="pkStartButton" class="btn btn-primary btn-large glow-effect">开始 PK 分析</button>
+              </div>
+
+              <!-- Content evaluation outputs -->
+              <div id="pkResult" class="pk-result hidden">
+                <div class="empty py-12">等待输入分歧内容。系统会显示支持评分、双方论点、共同点和下一步沟通建议。</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- 6. AGENT PAGE -->
+      <section class="page active" data-page="agent" aria-label="Agent">
+        <section class="agent-workspace-lite">
+          <div class="agent-layout-grid">
+            <!-- Left: Message Stream -->
+            <div class="agent-chat-stream">
+              <div class="agent-home-brand">
+                <div class="logo-icon agent-home-logo"></div>
+                <div class="agent-home-title">
+                  <h2>Bubblore</h2>
+                </div>
+              </div>
+              <div id="agentMessages" class="agent-messages"></div>
+
+              <div class="agent-composer">
+                <div class="chat-composer-shell agent-chat-composer">
+                  <textarea id="agentInput" rows="2" class="chat-composer-input" placeholder="畅所欲问"></textarea>
+                  <div id="agentAttachmentPreview" class="attachment-preview" aria-live="polite"></div>
+                  <div class="chat-composer-bar">
+                    <div class="chat-composer-tools">
+                      <label class="chat-icon-button" for="agentImageInput" title="上传图片">
+                        <span aria-hidden="true">+</span>
+                        <span class="sr-only">上传图片</span>
+                      </label>
+                      <input id="agentImageInput" class="sr-only" type="file" accept="image/*" multiple />
+                      <span id="agentAttachmentLabel" class="attachment-label"></span>
+                    </div>
+                    <button id="agentButton" class="chat-send-button" title="发送">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                      <span class="sr-only">发送</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Rendered Charts or statistical cards -->
+            <div class="agent-evidence-stream border-left">
+              <div id="agentResult" class="agent-result-panel padd-3">
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <!-- Dialog boxes -->
+    <dialog id="systemStatusDialog" class="status-dialog glassmorphic px-6 py-6">
+      <div class="panel-head border-bottom mb-4">
+        <h2>WeChat Relation AI 核心运作状态</h2>
+        <button id="systemStatusClose" class="btn btn-navy btn-circle" title="关闭窗口">×</button>
+      </div>
+      <div id="systemStatusBody" class="status-body">
+        <div class="empty">载入系统指标中...</div>
+      </div>
+    </dialog>
+
+    <dialog id="objectCreateDialog" class="object-dialog glassmorphic px-6 py-6">
+      <div class="panel-head border-bottom mb-4">
+        <h2>配置对象</h2>
+        <button id="objectCreateClose" class="btn btn-navy btn-circle" type="button" title="关闭窗口">×</button>
+      </div>
+      <form id="objectCreateForm" class="object-form" method="dialog">
+        <section class="object-config-panel">
+          <div class="object-pipeline-toolbar">
+            <div class="panel-sub-title object-pipeline-eyebrow">当前对象</div>
+            <div class="object-toolbar-actions">
+              <label class="object-switch-label" for="objectSwitchSelect">
+                <span>对象</span>
+                <select id="objectSwitchSelect" class="custom-select select-sm">
+                  <option value="">未选择</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div id="objectPipelinePanel" class="object-pipeline-panel">
+            <div class="empty">尚未创建对象。</div>
+          </div>
+        </section>
+
+        <div class="object-form-section-title">导入新对象</div>
+        <div class="object-form-grid">
+          <label>
+            <span>关系类型</span>
+            <select id="objectRelationshipType" class="custom-select">
+              <option value="romantic">情侣</option>
+              <option value="friends">朋友</option>
+            </select>
+          </label>
+          <label>
+            <span>自己展示名</span>
+            <input id="objectSelfName" class="custom-input" type="text" value="自己" />
+          </label>
+          <label>
+            <span>对方展示名</span>
+            <input id="objectOpponentName" class="custom-input" type="text" value="对方" />
+          </label>
+          <label>
+            <span>聊天 JSON</span>
+            <input id="objectChatFile" class="custom-input file-input" type="file" accept=".json,application/json" />
+          </label>
+          <label>
+            <span>语音转文字 JSONL</span>
+            <input id="objectTranscriptFile" class="custom-input file-input" type="file" accept=".jsonl,.txt,application/jsonl,text/plain" />
+          </label>
+        </div>
+        <div class="object-redaction-head">
+          <span>脱敏信息表</span>
+          <button id="objectAddRedactionRow" class="btn btn-navy btn-sm" type="button">添加一行</button>
+        </div>
+        <div id="objectRedactionRows" class="object-redaction-rows"></div>
+        <div id="objectCreateStatus" class="text-hint"></div>
+        <div class="object-dialog-actions">
+          <button id="objectCreateSubmit" class="btn btn-primary btn-sm" type="submit">导入并创建</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="imagePreviewDialog" class="image-preview-dialog">
+      <button id="imagePreviewClose" class="image-preview-close" type="button" title="关闭预览" aria-label="关闭预览">×</button>
+      <img id="imagePreviewImage" alt="图片预览" />
+    </dialog>
+
+    <!-- Dynamic scripts inclusion -->
+    <script src="/static/legacy/app.js?v=20260614-object-flow-v1" defer></script>
+  </body>
+</html>
